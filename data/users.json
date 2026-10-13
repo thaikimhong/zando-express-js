@@ -1,0 +1,22 @@
+[
+  {
+    "gender": "Male",
+    "firstname": "Bunhong",
+    "lastname": "Thai",
+    "mobile": "1234567",
+    "email": "puhongtuf@gmail.com",
+    "password": "12345",
+    "country": "Cambodia",
+    "city": "Phnom Penh"
+  },
+  {
+    "gender": "Female",
+    "firstname": "Sreyhong",
+    "lastname": "Thai",
+    "mobile": "8765432",
+    "email": "puhongtuf@gmail.com",
+    "password": "12345",
+    "country": "Cambodia",
+    "city": "Phnom Penh"
+  }
+]

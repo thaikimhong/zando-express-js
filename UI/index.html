@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zando</title>
+    <link rel="icon" href="img/z-icon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body class="logged-out">
+
+    <nav class="zando-navbar navbar navbar-expand-lg">
+        <div class="container-fluid px-3 px-lg-5">
+
+            <button class="navbar-toggler me-2" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <a href="index.html" class="navbar-brand">
+                <img src="img/zando-logo.png" alt="Zando" style="height:22px;width:auto;">
+            </a>
+
+            <div class="d-flex align-items-center gap-1 order-lg-3 ms-lg-auto">
+                <div class="search-btn d-none d-md-flex">
+                    <img src="img/searching_icon.svg" alt="search" style="width:22px;height:22px;">
+                    <span>Search</span>
+                </div>
+                <a href="" class="nav-icon-btn d-none d-md-flex">
+                    <img src="img/bell_icon.svg" alt="bell">
+                </a>
+                <a href="" class="nav-icon-btn d-none d-md-flex">
+                    <img src="img/heart_icon.svg" alt="wishlist">
+                </a>
+                <a href="" class="nav-icon-btn">
+                    <img src="img/shopping_icon.svg" alt="cart">
+                    <span class="cart-badge" id="badge">0</span>
+                </a>
+
+                <a href="#" class="nav-text-btn d-none d-sm-flex logged-out-only" data-bs-toggle="modal"
+                    data-bs-target="#authModal" onclick="switchAuthTab('login')">LOGIN</a>
+                <a href="#" class="nav-text-btn d-none d-sm-flex logged-out-only" data-bs-toggle="modal"
+                    data-bs-target="#authModal" onclick="switchAuthTab('register')">REGISTER</a>
+
+                <span class="nav-text-btn d-none d-sm-flex logged-in-only user-display"
+                    style="font-weight:700; color:#000;"></span>
+                <a href="#" class="nav-text-btn d-none d-sm-flex logged-in-only logout-btn">LOGOUT</a>
+            </div>
+
+            <div class="collapse navbar-collapse order-lg-1" id="navMenu">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="women.html">WOMEN</a></li>
+                    <li class="nav-item"><a class="nav-link" href="man.html">MEN</a></li>
+                    <li class="nav-item"><a class="nav-link" href="boys.html">BOYS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="girls.html">GIRLS</a></li>
+
+                    <li class="nav-item d-sm-none logged-out-only">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#authModal"
+                            onclick="switchAuthTab('login')">LOGIN</a>
+                    </li>
+                    <li class="nav-item d-sm-none logged-out-only">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#authModal"
+                            onclick="switchAuthTab('register')">REGISTER</a>
+                    </li>
+
+                    <li class="nav-item d-sm-none logged-in-only"><span class="nav-link user-display"
+                            style="font-weight:700; color:#000;"></span></li>
+                    <li class="nav-item d-sm-none logged-in-only"><a class="nav-link logout-btn" href="#">LOGOUT</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+    <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered auth-modal-dialog">
+            <div class="modal-content auth-modal-content">
+                <div class="modal-header-tabs position-relative d-flex border-bottom">
+                    <button type="button" class="tab-btn" id="modal-tab-login"
+                        onclick="switchAuthTab('login')">LOGIN</button>
+                    <button type="button" class="tab-btn" id="modal-tab-register"
+                        onclick="switchAuthTab('register')">REGISTER</button>
+                    <span class="close-btn position-absolute" data-bs-dismiss="modal" aria-label="Close">&times;</span>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="modal-login-form" class="auth-panel">
+                        <div class="mb-4">
+                            <label for="login-phone" class="form-label-custom">Mobile number</label>
+                            <input type="text" id="login-phone" class="form-control-custom"
+                                placeholder="Enter phone number" required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="login-password" class="form-label-custom">Password</label>
+                            <div class="password-wrapper position-relative">
+                                <input type="password" id="login-password" class="form-control-custom"
+                                    placeholder="Enter password" required />
+                                <span class="eye-icon" id="modal-eye-login">&#128065;</span>
+                            </div>
+                        </div>
+
+                        <p id="modal-login-error" class="text-danger small mb-3" style="display: none;"></p>
+                        <button type="submit" class="btn-auth-action w-100">LOGIN</button>
+                    </form>
+
+                    <form id="modal-register-form" class="auth-panel d-none">
+                        <div class="mb-3 d-flex align-items-center gap-3">
+                            <span class="form-label-custom mb-0">Gender (Required)</span>
+                            <div class="form-check d-flex align-items-center gap-1 mb-0 p-0">
+                                <input class="form-check-input-custom" type="radio" name="modal-gender"
+                                    id="m-genderMale" value="Male" required>
+                                <label class="form-check-label-custom" for="m-genderMale">Male</label>
+                            </div>
+                            <div class="form-check d-flex align-items-center gap-1 mb-0 p-0">
+                                <input class="form-check-input-custom" type="radio" name="modal-gender"
+                                    id="m-genderFemale" value="Female">
+                                <label class="form-check-label-custom" for="m-genderFemale">Female</label>
+                            </div>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label for="m-firstname" class="form-label-custom">First name</label>
+                                <input type="text" id="m-firstname" class="form-control-custom"
+                                    placeholder="Enter first name" required>
+                            </div>
+                            <div class="col-6">
+                                <label for="m-lastname" class="form-label-custom">Last name</label>
+                                <input type="text" id="m-lastname" class="form-control-custom"
+                                    placeholder="Enter last name" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="m-mobile" class="form-label-custom">Mobile number</label>
+                            <input type="tel" id="m-mobile" class="form-control-custom" placeholder="Enter phone number"
+                                required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="m-email" class="form-label-custom">Email</label>
+                            <input type="email" id="m-email" class="form-control-custom" placeholder="Enter email"
+                                required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="m-password" class="form-label-custom">Password</label>
+                            <div class="password-wrapper position-relative">
+                                <input type="password" id="m-password" class="form-control-custom"
+                                    placeholder="Create your password" required>
+                            </div>
+                        </div>
+
+                        <div class="row g-2 mb-4">
+                            <div class="col-6">
+                                <select id="m-country" class="form-select-custom" required>
+                                    <option value="Cambodia" selected>Cambodia</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <select id="m-city" class="form-select-custom" required>
+                                    <option value="" disabled selected hidden>City/province</option>
+                                    <option value="Phnom Penh">Phnom Penh</option>
+                                    <option value="Siem Reap">Siem Reap</option>
+                                    <option value="Sihanoukville">Sihanoukville</option>
+                                    <option value="Battambang">Battambang</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <p id="modal-reg-error" class="text-danger small mb-3" style="display: none;"></p>
+                        <p id="modal-reg-success" class="text-success small mb-3" style="display: none;"></p>
+
+                        <button type="submit" class="btn-auth-action w-100">CREATE ACCOUNT</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="logoutConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 380px;">
+            <div class="modal-content text-center border-0 p-3" style="border-radius: 4px; background-color: #ffffff;">
+                <div class="modal-body">
+                    <h5 class="fw-bold text-dark mb-2" style="font-size: 18px;">Confirm Logout</h5>
+                    <p class="text-muted small mb-4">Are you sure you want to sign out of your Zando account?</p>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn w-50 py-2 border text-dark fw-bold small"
+                            data-bs-dismiss="modal" style="border-radius: 4px; font-size: 13px;">CANCEL</button>
+                        <button type="button" id="confirm-logout-btn" class="btn btn-dark w-50 py-2 fw-bold small"
+                            style="border-radius: 4px; font-size: 13px; background-color: #000; border: none;">LOGOUT</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dis">
+        <p class="mb-0">1st Purchase <b>25% Off</b> All Items</p>
+    </div>
+
+    <div class="vdo my-0">
+        <video src="video/Zando - Retail store.mp4" loop autoplay muted playsinline></video>
+    </div>
+
+    <div style="height:50px;"></div>
+
+    <section class="py-3">
+        <div class="zando-container">
+            <div class="row g-2 lifestyle-grid mb-2">
+                <div class="col-4"><img src="img/life-style_1.jpg" alt="Life Style"></div>
+                <div class="col-4"><img src="img/sport-life_1.jpg" alt="Sport Life"></div>
+                <div class="col-4"><img src="img/smart-casual_1.jpg" alt="Smart Casual"></div>
+            </div>
+            <div class="row g-2 lifestyle-grid">
+                <div class="col-4"><img src="img/life-style-men.jpg" alt="Life Style Men"></div>
+                <div class="col-4"><img src="img/sport-life-men_1.jpg" alt="Sport Life Men"></div>
+                <div class="col-4"><img src="img/smart-casual-men_1.jpg" alt="Smart Casual Men"></div>
+            </div>
+        </div>
+    </section>
+
+    <div style="height:60px;"></div>
+
+    <section class="now-trending mb-4">
+        <div class="zando-container">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 style="font-size:28px;font-weight:bold;">New Trending!</h2>
+                <a href="women.html" class="fw-bold text-dark">Shop more</a>
+            </div>
+            <div class="row g-2">
+                <div class="col-6 col-md-3">
+                    <div class="home-item" style="background-image:url('img/w1.jpg');">
+                        <div class="discount">-30%</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div><span class="price-main">US $13.27</span> <span class="price-discount">-30%</span>
+                                <span class="price-original"><s>US $18.97</s></span>
+                            </div>
+                            <img src="img/heart_icon.svg" alt="" style="width:20px;height:20px;">
+                        </div>
+                        <div class="product-name">Mini Skirt with Straps</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="home-item" style="background-image:url('img/w2.jpg');">
+                        <div class="discount">-30%</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div><span class="price-main">US $8.11</span> <span class="price-discount">-30%</span> <span
+                                    class="price-original"><s>US $11.59</s></span></div>
+                            <img src="img/heart_icon.svg" alt="" style="width:20px;height:20px;">
+                        </div>
+                        <div class="product-name">Corset Tank Top</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="home-item" style="background-image:url('img/w3.jpg');">
+                        <div class="discount">-30%</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div><span class="price-main">US $15.81</span> <span class="price-discount">-30%</span>
+                                <span class="price-original"><s>US $22.59</s></span>
+                            </div>
+                            <img src="img/heart_icon.svg" alt="" style="width:20px;height:20px;">
+                        </div>
+                        <div class="product-name">Mini Dress</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="home-item" style="background-image:url('img/w4.jpg');">
+                        <div class="discount">-20%</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div><span class="price-main">US $23.95</span> <span class="price-discount">-20%</span>
+                                <span class="price-original"><s>US $29.97</s></span>
+                            </div>
+                            <img src="img/heart_icon.svg" alt="" style="width:20px;height:20px;">
+                        </div>
+                        <div class="product-name">Cropped Jacket</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="now-trending mb-4">
+        <div class="zando-container">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 style="font-size:28px;font-weight:bold;">New Trending!</h2>
+                <a href="man.html" class="fw-bold text-dark">Shop more</a>
+            </div>
+            <div class="row g-2">
+                <div class="col-6 col-md-3">
+                    <div class="home-item" style="background-image:url('img/m1.jpg');">
+                        <div class="discount">-20%</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div><span class="price-main">US $9.27</span> <span class="price-discount">-20%</span> <span
+                                    class="price-original"><s>US $11.97</s></span></div>
+                            <img src="img/heart_icon.svg" alt="" style="width:20px;height:20px;">
+                        </div>
+                        <div class="product-name">Cargo Shorts</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="home-item" style="background-image:url('img/m2.jpg');">
+                        <div class="discount">-15%</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div><span class="price-main">US $13.56</span> <span class="price-discount">-15%</span>
+                                <span class="price-original"><s>US $15.95</s></span>
+                            </div>
+                            <img src="img/heart_icon.svg" alt="" style="width:20px;height:20px;">
+                        </div>
+                        <div class="product-name">Corset Tank Top</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="home-item" style="background-image:url('img/m3.jpg');">
+                        <div class="discount">-30%</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div><span class="price-main">US $9.97</span> <span class="price-discount">-30%</span> <span
+                                    class="price-original"><s>US $13.95</s></span></div>
+                            <img src="img/heart_icon.svg" alt="" style="width:20px;height:20px;">
+                        </div>
+                        <div class="product-name">Unisex Relaxed T-shirt</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="home-item" style="background-image:url('img/m4.jpg');">
+                        <div class="discount">-20%</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div><span class="price-main">US $22.07</span> <span class="price-discount">-20%</span>
+                                <span class="price-original"><s>US $27.59</s></span>
+                            </div>
+                            <img src="img/heart_icon.svg" alt="" style="width:20px;height:20px;">
+                        </div>
+                        <div class="product-name">Cargo Jeans</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="now-trending mb-4">
+        <div class="zando-container">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 style="font-size:28px;font-weight:bold;">Footwear</h2>
+                <a href="shoes.html" class="fw-bold text-dark">Shop more</a>
+            </div>
+            <div class="row g-2">
+                <div class="col-6 col-md-3">
+                    <div class="home-item" style="background-image:url('img/s1.jpg');">
+                        <div class="discount">-50%</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div><span class="price-main">US $29.48</span> <span class="price-discount">-50%</span>
+                                <span class="price-original"><s>US $58.95</s></span>
+                            </div>
+                            <img src="img/heart_icon.svg" alt="" style="width:20px;height:20px;">
+                        </div>
+                        <div class="product-name">Cushioning Running Sneakers</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="home-item" style="background-image:url('img/s2.jpg');">
+                        <div class="discount">-50%</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div><span class="price-main">US $23.98</span> <span class="price-discount">-50%</span>
+                                <span class="price-original"><s>US $47.95</s></span>
+                            </div>
+                            <img src="img/heart_icon.svg" alt="" style="width:20px;height:20px;">
+                        </div>
+                        <div class="product-name">Mountaineer Sneakers</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="home-item" style="background-image:url('img/s3.jpg');">
+                        <div class="discount">-50%</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div><span class="price-main">US $33.80</span> <span class="price-discount">-50%</span>
+                                <span class="price-original"><s>US $67.59</s></span>
+                            </div>
+                            <img src="img/heart_icon.svg" alt="" style="width:20px;height:20px;">
+                        </div>
+                        <div class="product-name">Cushion Running Sneakers</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="home-item" style="background-image:url('img/s4.jpg');">
+                        <div class="discount">-50%</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div><span class="price-main">US $23.30</span> <span class="price-discount">-50%</span>
+                                <span class="price-original"><s>US $46.59</s></span>
+                            </div>
+                            <img src="img/heart_icon.svg" alt="" style="width:20px;height:20px;">
+                        </div>
+                        <div class="product-name">Skateboarding Sneakers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="zando-footer">
+        <div class="zando-container">
+            <div class="row g-4">
+                <div class="col-6 col-sm-4 col-lg-2">
+                    <div class="footer-heading">ZANDO APP</div>
+                    <img src="img/qr_code.png" alt="QR Code" style="width:100px;height:100px;">
+                </div>
+                <div class="col-6 col-sm-4 col-lg-2">
+                    <div class="footer-heading">LOYALALITY</div>
+                    <div class="footer-item">
+                        <img src="img/heart-black.svg" alt="">
+                        <a href="">Membership &amp; Benefits</a>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-2">
+                    <div class="footer-heading">FOLLOW US</div>
+                    <div class="footer-item"><img src="img/facebook_icon.svg" alt=""><a
+                            href="https://www.facebook.com/zandocambodia/" target="_blank">Facebook</a></div>
+                    <div class="footer-item"><img src="img/instagram_icon.svg" alt=""><a
+                            href="https://www.instagram.com/zandocambodia/" target="_blank">Instagram</a></div>
+                    <div class="footer-item"><img src="img/tiktok_icon.svg" alt=""><a
+                            href="https://www.tiktok.com/@zandocambodia" target="_blank">TikTok</a></div>
+                    <div class="footer-item"><img src="img/youtube logo_icon.svg" alt=""><a
+                            href="https://www.youtube.com/@zando6117" target="_blank">Youtube</a></div>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-2">
+                    <div class="footer-heading">CUSTOMER SERVICE</div>
+                    <div class="footer-item"><img src="img/question_icon.svg" alt=""><span>Online exchange policy</span>
+                    </div>
+                    <div class="footer-item"><img src="img/privacy_icon.svg" alt=""><span>Privacy policy</span></div>
+                    <div class="footer-item"><img src="img/faqs_icon.svg" alt=""><span>FAQs &amp; guides</span></div>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-2">
+                    <div class="footer-heading">CONTACT US</div>
+                    <div class="footer-item"><img src="img/email_icon.svg" alt=""><span>info@zandokh.com</span></div>
+                    <div class="footer-item"><img src="img/phone_icon.svg" alt=""><span>(+855) 081 999 716</span></div>
+                    <div class="footer-item"><img src="img/phone_icon.svg" alt=""><span>(+855) 085 330 330</span></div>
+                    <div class="footer-item"><img src="img/telegram_icon.svg" alt=""><a href="https://t.me/zando081"
+                            target="_blank">t.me/zando081</a></div>
+                </div>
+                <div class="col-12 col-sm-4 col-lg-2">
+                    <div class="footer-heading">WE ACCEPT</div>
+                    <img src="img/payment.png" alt="Payment methods" style="width:100%;max-width:260px;height:auto;">
+                </div>
+            </div>
+        </div>
+        <hr class="footer-divider mt-4">
+        <div style="height:30px;"></div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="JS/auth-session.js"></script>
+    <script src="JS/auth-modals.js"></script>
+</body>
+
+</html>

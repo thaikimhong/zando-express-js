@@ -1,0 +1,15 @@
+{
+  "name": "zando",
+  "description": "ZANDO with Express.js",
+  "author": "Thai Bunhong",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js"
+  },
+  "keywords": [],
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
